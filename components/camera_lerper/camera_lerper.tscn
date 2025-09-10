@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dk06s3ac4ea83"]
+
+[ext_resource type="Script" uid="uid://b471h4qggbywa" path="res://components/camera_lerper/camera_lerper.gd" id="1_ppube"]
+
+[node name="CameraLerper" type="Node3D"]
+script = ExtResource("1_ppube")

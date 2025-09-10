@@ -1,0 +1,16 @@
+[gd_scene load_steps=11 format=3 uid="uid://c7rb16pm0jweb"]
+
+[ext_resource type="Script" uid="uid://bg8aa1kwwdgix" path="res://scripts/Globals/audio_manager/audio_manager.gd" id="1_06g55"]
+[ext_resource type="Script" uid="uid://c8h3kd2kpihs6" path="res://resources/sounds/sound_effect_res.gd" id="2_hp0bf"]
+[ext_resource type="Resource" uid="uid://btym5ljh177s2" path="res://resources/sounds/sound_effects/dirt_1.tres" id="3_kb3un"]
+[ext_resource type="Resource" uid="uid://jqqlyqdtu0dv" path="res://resources/sounds/sound_effects/dirt_2.tres" id="4_xryie"]
+[ext_resource type="Resource" uid="uid://jld7rclnsj1r" path="res://resources/sounds/sound_effects/dirt_3.tres" id="5_vn6ls"]
+[ext_resource type="Resource" uid="uid://sh3p6wq0ii28" path="res://resources/sounds/sound_effects/dirt_4.tres" id="6_4obdx"]
+[ext_resource type="Resource" uid="uid://b3cqs1h2xivug" path="res://resources/sounds/sound_effects/dirt_completed.tres" id="7_tf3u6"]
+[ext_resource type="Resource" uid="uid://cv2eeyqjc55ai" path="res://resources/sounds/sound_effects/metal_tink_1.tres" id="8_r2xda"]
+[ext_resource type="Resource" uid="uid://cm1oyllb005hw" path="res://resources/sounds/sound_effects/metal_tink_2.tres" id="9_1um7u"]
+[ext_resource type="Resource" uid="uid://do2ou74ypotpw" path="res://resources/sounds/sound_effects/metal_tink_3.tres" id="10_w12rp"]
+
+[node name="AudioManager" type="Node3D"]
+script = ExtResource("1_06g55")
+sound_effects = Array[ExtResource("2_hp0bf")]([ExtResource("3_kb3un"), ExtResource("4_xryie"), ExtResource("5_vn6ls"), ExtResource("6_4obdx"), ExtResource("7_tf3u6"), ExtResource("8_r2xda"), ExtResource("9_1um7u"), ExtResource("10_w12rp")])

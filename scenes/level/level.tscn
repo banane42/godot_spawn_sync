@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://dctpjr8ckbnii"]
+
+[ext_resource type="PackedScene" uid="uid://dw004g86kro4d" path="res://components/managers/object_manager/object_manager.tscn" id="1_h3e3j"]
+[ext_resource type="PackedScene" uid="uid://p7b76poct4nf" path="res://components/managers/player_manager/player_manager.tscn" id="2_nbgty"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nbgty"]
+size = Vector3(1000, 1, 1000)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i166f"]
+size = Vector3(1000, 1, 1000)
+
+[node name="Level" type="Node3D"]
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Environment"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Ground"]
+shape = SubResource("BoxShape3D_nbgty")
+debug_fill = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Ground"]
+mesh = SubResource("BoxMesh_i166f")
+
+[node name="Object Manager" parent="." instance=ExtResource("1_h3e3j")]
+
+[node name="Player Manager" parent="." instance=ExtResource("2_nbgty")]

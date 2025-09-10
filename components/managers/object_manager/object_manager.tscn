@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://dw004g86kro4d"]
+
+[ext_resource type="Script" uid="uid://cgwctyg5ddpr7" path="res://components/managers/object_manager/object_manager.gd" id="1_qtwe1"]
+
+[node name="Object Manager" type="Node3D" node_paths=PackedStringArray("spawner", "objects")]
+script = ExtResource("1_qtwe1")
+spawner = NodePath("Object Spawner")
+objects = NodePath("Objects")
+
+[node name="Objects" type="Node3D" parent="."]
+
+[node name="Object Spawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Objects")

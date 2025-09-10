@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2kwnc3p37qe5"]
+
+[ext_resource type="Script" uid="uid://cx3ow603qcame" path="res://objects/placeholder_object/placeholder_object.gd" id="1_6xfr2"]
+
+[sub_resource type="TextMesh" id="TextMesh_fpcd7"]
+
+[sub_resource type="TextMesh" id="TextMesh_0t3e6"]
+text = "Placeholder"
+autowrap_mode = 3
+width = 128.0
+
+[node name="PlaceholderObject" type="Node3D" node_paths=PackedStringArray("mesh")]
+script = ExtResource("1_6xfr2")
+mesh = NodePath("MeshInstance3D")
+text_mesh = SubResource("TextMesh_fpcd7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("TextMesh_0t3e6")

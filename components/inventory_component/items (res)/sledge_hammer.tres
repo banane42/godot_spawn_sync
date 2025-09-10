@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://by64lgqhbdg2c"]
+
+[ext_resource type="Script" uid="uid://bke5i4jphxbbf" path="res://components/inventory_component/item_data.gd" id="1_2nixv"]
+[ext_resource type="Texture2D" uid="uid://bi2k3gg6j6ear" path="res://resources/images/sledge_hammar.png" id="1_niufs"]
+[ext_resource type="PackedScene" uid="uid://bg8i1vnfoqxwt" path="res://objects/sledgehammer/sledge_hammer.tscn" id="3_4ljre"]
+
+[resource]
+script = ExtResource("1_2nixv")
+id = 2
+name = "Hammer"
+description = ""
+icon = ExtResource("1_niufs")
+world_model = ExtResource("3_4ljre")

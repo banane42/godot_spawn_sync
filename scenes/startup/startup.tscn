@@ -1,0 +1,62 @@
+[gd_scene load_steps=3 format=3 uid="uid://bh8515qpsfxja"]
+
+[ext_resource type="Script" uid="uid://cv7bb4giqer6g" path="res://scenes/startup/startup.gd" id="1_g72sr"]
+[ext_resource type="Script" uid="uid://h00f8kx6ulm7" path="res://scripts/client_manager.gd" id="2_7i4ho"]
+
+[node name="Startup" type="Node" node_paths=PackedStringArray("level_spawner")]
+script = ExtResource("1_g72sr")
+level_spawner = NodePath("LevelSpawner")
+
+[node name="Level" type="Node" parent="."]
+
+[node name="LevelSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://dctpjr8ckbnii")
+spawn_path = NodePath("../Level")
+spawn_limit = 1
+
+[node name="Client Manager" type="Node" parent="." node_paths=PackedStringArray("client_spawner", "clients")]
+script = ExtResource("2_7i4ho")
+client_spawner = NodePath("Client Spawner")
+clients = NodePath("Client Controllers")
+
+[node name="Client Controllers" type="Node" parent="Client Manager"]
+
+[node name="Client Spawner" type="MultiplayerSpawner" parent="Client Manager"]
+_spawnable_scenes = PackedStringArray("uid://ugn7ji3jcq4q")
+spawn_path = NodePath("../Client Controllers")
+spawn_limit = 4
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -75.0
+offset_right = 100.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HostButton" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Host"
+
+[node name="ConnectButton" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Connect"
+
+[connection signal="pressed" from="UI/VBoxContainer/HostButton" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/ConnectButton" to="." method="_on_connect_pressed"]

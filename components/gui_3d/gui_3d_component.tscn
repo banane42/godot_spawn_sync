@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dosiemkasjyd1"]
+
+[ext_resource type="Script" uid="uid://b1d7g8e851dqi" path="res://components/gui_3d/gui_3d.gd" id="1_c6y7l"]
+[ext_resource type="Script" uid="uid://dc1rx4oti00bc" path="res://components/gui_3d/quad.gd" id="2_u05ts"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_ty8uv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ehxn"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+
+[node name="Gui3DComponent" type="Node3D"]
+script = ExtResource("1_c6y7l")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+editor_description = "SubViewport contents can be displayed using a ViewportTexture."
+gui_embed_subwindows = true
+render_target_update_mode = 4
+
+[node name="Quad" type="MeshInstance3D" parent="." node_paths=PackedStringArray("viewport")]
+editor_description = "To setup this MeshInstance3D:
+* Set Surface Material Override to a new StandardMaterial3D.
+* At the bottom of the StandardMaterial3D's properties, set \"Local to Scene\" to true.
+* Set the Albedo Texture of StandardMaterial3D to new ViewportTexture and set the Viewport Path.
+* Transparency to Alpha.
+* Shading to Unshaded."
+mesh = SubResource("QuadMesh_ty8uv")
+surface_material_override/0 = SubResource("StandardMaterial3D_0ehxn")
+script = ExtResource("2_u05ts")
+viewport = NodePath("../SubViewport")

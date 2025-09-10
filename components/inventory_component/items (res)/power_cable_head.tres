@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3 uid="uid://dt41kpi0ldf6l"]
+
+[ext_resource type="Script" uid="uid://bke5i4jphxbbf" path="res://components/inventory_component/item_data.gd" id="1_3jul5"]
+[ext_resource type="PackedScene" uid="uid://cavl4y8bmpijt" path="res://objects/antpq50_generator/power_connection_head.tscn" id="2_3jul5"]
+
+[sub_resource type="Gradient" id="Gradient_48awy"]
+colors = PackedColorArray(1, 0, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4dtb7"]
+gradient = SubResource("Gradient_48awy")
+
+[resource]
+script = ExtResource("1_3jul5")
+id = 5
+name = "Power Connection Cable Head"
+description = ""
+icon = SubResource("GradientTexture2D_4dtb7")
+world_model = ExtResource("2_3jul5")

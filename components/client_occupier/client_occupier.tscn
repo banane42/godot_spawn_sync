@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5fwgmuik5c7y"]
+
+[ext_resource type="Script" uid="uid://b423ciilik1hd" path="res://components/client_occupier/client_occupier.gd" id="1_x0qow"]
+
+[node name="Client Occupier" type="Node"]
+script = ExtResource("1_x0qow")
