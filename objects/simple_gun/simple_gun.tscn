@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://oxk3lm08odpe"]
+
+[ext_resource type="Material" uid="uid://tddfd3gix83q" path="res://resources/materials/black.tres" id="1_688gu"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fngix"]
+material = ExtResource("1_688gu")
+size = Vector3(0.25, 0.5, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rqo21"]
+material = ExtResource("1_688gu")
+size = Vector3(0.75, 0.25, 0.25)
+
+[node name="SimpleGun" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.160194, 0)
+mesh = SubResource("BoxMesh_fngix")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.183495, 0, 0)
+mesh = SubResource("BoxMesh_rqo21")

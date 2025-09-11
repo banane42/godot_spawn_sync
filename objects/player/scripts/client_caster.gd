@@ -43,15 +43,15 @@ func _consume_cast_result(result: Dictionary):
 			return
 
 		match item.id:
-			ItemRegistry.IDs.GroundRod:
-				if not _item_model:
-					_item_model = _item_model_scene.instantiate()
-					add_child(_item_model)
+			# ItemRegistry.IDs.GroundRod:
+			# 	if not _item_model:
+			# 		_item_model = _item_model_scene.instantiate()
+			# 		add_child(_item_model)
 
-				_item_model.global_position = result.get("position") + Vector3(0, 0.5, 0)
-				_item_model.global_rotation = Vector3.ZERO
+			# 	_item_model.global_position = result.get("position") + Vector3(0, 0.5, 0)
+			# 	_item_model.global_rotation = Vector3.ZERO
 				
-				model_controller.toggle_item_visibility(false)
+			# 	model_controller.toggle_item_visibility(false)
 			_:
 				if _item_model:
 					remove_child(_item_model)

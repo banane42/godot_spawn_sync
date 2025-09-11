@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://b4nripfkmvcm4"]
+
+[ext_resource type="Script" uid="uid://bke5i4jphxbbf" path="res://components/inventory_component/item_data.gd" id="1_tta5d"]
+[ext_resource type="PackedScene" uid="uid://oxk3lm08odpe" path="res://objects/simple_gun/simple_gun.tscn" id="2_mno0d"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_tta5d"]
+
+[resource]
+script = ExtResource("1_tta5d")
+id = 0
+name = ""
+description = ""
+icon = SubResource("PlaceholderTexture2D_tta5d")
+world_model = ExtResource("2_mno0d")
+metadata/_custom_type_script = "uid://bke5i4jphxbbf"

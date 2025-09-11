@@ -16,9 +16,9 @@ func _spawn_object(bytes: PackedByteArray) -> Node:
 	var request = ObjectSpawnRequest.decode(bytes)
 	var node: Node
 	match request.item_id:
-		ItemRegistry.IDs.GroundRod:
-			node = load("res://objects/ground_rod/ground_rod.tscn").instantiate() as Node3D
-			node.position = request.glob_pos
+		# ItemRegistry.IDs.GroundRod:
+		# 	node = load("res://objects/ground_rod/ground_rod.tscn").instantiate() as Node3D
+		# 	node.position = request.glob_pos
 		_:
 			assert(false, str("Object Manager has no objects mapped to ", ItemRegistry.IDs.keys()[request.item_id]))
 

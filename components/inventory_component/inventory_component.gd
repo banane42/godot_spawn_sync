@@ -23,12 +23,12 @@ func _request_syncronization():
 func _syncronize(ids):
 	items.clear()
 	for id in ids:
-		add_item(id)
+		add_item(id, {})
 
 	edited.emit() # needs to be here in case ids is empty
 
 @rpc("reliable", "call_local", "any_peer")
-func add_item(id: ItemRegistry.IDs, extras: Dictionary[String, Variant] = {}):
+func add_item(id: ItemRegistry.IDs, extras: Dictionary[String, Variant]):
 
 	if not can_add_item():
 		inventory_full.emit()

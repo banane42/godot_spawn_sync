@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://ckoh7rii23sn5"]
+[gd_scene load_steps=15 format=3 uid="uid://ckoh7rii23sn5"]
 
 [ext_resource type="Script" uid="uid://wux2dlvikbi1" path="res://objects/player/scripts/player.gd" id="1_mbwy0"]
 [ext_resource type="Script" uid="uid://x8atx2tpxy1x" path="res://objects/player/scripts/player_model_controller.gd" id="2_xjxs7"]
@@ -7,7 +7,9 @@
 [ext_resource type="Script" uid="uid://combexvptm1pj" path="res://objects/player/scripts/player_ui.gd" id="4_8357n"]
 [ext_resource type="Shader" uid="uid://cm8lkgi6faeyt" path="res://resources/shaders/crosshair.gdshader" id="4_b0dwo"]
 [ext_resource type="Script" uid="uid://orqw3ll6ki5l" path="res://components/inventory_component/inventory_component.gd" id="6_ftlvi"]
+[ext_resource type="Script" uid="uid://bke5i4jphxbbf" path="res://components/inventory_component/item_data.gd" id="8_bi5m7"]
 [ext_resource type="Script" uid="uid://d1jb5y4bh1m31" path="res://objects/player/scripts/client_caster.gd" id="9_885sp"]
+[ext_resource type="Resource" uid="uid://b4nripfkmvcm4" path="res://components/inventory_component/items (res)/simple_gun.tres" id="9_psowp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fylbi"]
 
@@ -174,6 +176,7 @@ script = ExtResource("3_lmyom")
 [node name="InventoryComponent" type="Node" parent="."]
 script = ExtResource("6_ftlvi")
 max_items = 1
+items = Array[ExtResource("8_bi5m7")]([ExtResource("9_psowp")])
 
 [node name="Client Caster" type="Node" parent="." node_paths=PackedStringArray("cast_component", "inventory", "model_controller")]
 script = ExtResource("9_885sp")
