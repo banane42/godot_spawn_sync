@@ -1,12 +1,18 @@
-[gd_scene load_steps=5 format=3 uid="uid://dctpjr8ckbnii"]
+[gd_scene load_steps=8 format=3 uid="uid://dctpjr8ckbnii"]
 
 [ext_resource type="PackedScene" uid="uid://dw004g86kro4d" path="res://components/managers/object_manager/object_manager.tscn" id="1_h3e3j"]
 [ext_resource type="PackedScene" uid="uid://p7b76poct4nf" path="res://components/managers/player_manager/player_manager.tscn" id="2_nbgty"]
+[ext_resource type="Script" uid="uid://b423ciilik1hd" path="res://components/client_occupier/client_occupier.gd" id="3_i166f"]
+[ext_resource type="Script" uid="uid://vf66162igcit" path="res://scenes/level/lobby_overhead.gd" id="3_qkmgm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nbgty"]
 size = Vector3(1000, 1, 1000)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nbgty"]
+albedo_color = Color(0.191921, 0.451596, 0.203436, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_i166f"]
+material = SubResource("StandardMaterial3D_nbgty")
 size = Vector3(1000, 1, 1000)
 
 [node name="Level" type="Node3D"]
@@ -25,3 +31,49 @@ mesh = SubResource("BoxMesh_i166f")
 [node name="Object Manager" parent="." instance=ExtResource("1_h3e3j")]
 
 [node name="Player Manager" parent="." instance=ExtResource("2_nbgty")]
+
+[node name="Lobby Overhead" type="Node3D" parent="." node_paths=PackedStringArray("player_manager", "occupier", "ui", "camera")]
+script = ExtResource("3_qkmgm")
+player_manager = NodePath("../Player Manager")
+occupier = NodePath("ClientOccupier")
+ui = NodePath("Control")
+camera = NodePath("Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="Lobby Overhead"]
+transform = Transform3D(1, 0, 0, 0, 0.861106, 0.508425, 0, -0.508425, 0.861106, 0, 9.38774, 14.4338)
+
+[node name="Control" type="Control" parent="Lobby Overhead"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Lobby Overhead/Control"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Lobby Overhead/Control/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 24
+
+[node name="Spawn Button" type="Button" parent="Lobby Overhead/Control/HBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+text = "Spawn"
+
+[node name="ClientOccupier" type="Node" parent="Lobby Overhead"]
+script = ExtResource("3_i166f")
+metadata/_custom_type_script = "uid://b423ciilik1hd"
+
+[connection signal="pressed" from="Lobby Overhead/Control/HBoxContainer/MarginContainer/Spawn Button" to="Lobby Overhead" method="_on_spawn_button_pressed"]
+[connection signal="active" from="Lobby Overhead/ClientOccupier" to="Lobby Overhead" method="_on_client_occupier_active"]
+[connection signal="pushed" from="Lobby Overhead/ClientOccupier" to="Lobby Overhead" method="_on_client_occupier_pushed"]
+[connection signal="relinquished" from="Lobby Overhead/ClientOccupier" to="Lobby Overhead" method="_on_client_occupier_relinquished"]

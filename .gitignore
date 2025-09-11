@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+# File used to point toward godot executable for specfic machine. Should look like the following
+#{
+#  "godotTools.editorPath.godot4": "Path/To/Godot/EXE"
+#}
+# put file named below into .vscode with above json
+settings.local.json
