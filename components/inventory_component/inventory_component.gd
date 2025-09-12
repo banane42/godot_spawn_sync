@@ -8,27 +8,31 @@ signal destination_full()
 @export var items: Array[ItemData] = []
 
 func _ready() -> void:
-	if not multiplayer.is_server():
-		_request_syncronization.rpc_id(1)
+	_request_syncronization.rpc_id(1)
 
 @rpc("reliable", "call_local", "any_peer")
 func _request_syncronization():
-	var item_ids = items.map(func(item):
-		return item.id
+	var item_objects = items.map(func(item_obj):
+		return {
+			"id": item_obj.id,
+			"extras": item_obj.extras
+		}
 	)
-	_syncronize.rpc_id(multiplayer.get_remote_sender_id(), item_ids)
+	_syncronize.rpc_id(multiplayer.get_remote_sender_id(), item_objects)
 
-@rpc("reliable")
+@rpc("any_peer", "call_local", "reliable")
 # ids must be Array[ItemRegistry.IDs]
-func _syncronize(ids):
+# item_objects must be Array[Dictionary]
+func _syncronize(item_objects):
 	items.clear()
-	for id in ids:
-		add_item(id, {})
+	for i in item_objects:
+		add_item(i["id"], i["extras"])
 
 	edited.emit() # needs to be here in case ids is empty
 
 @rpc("reliable", "call_local", "any_peer")
 func add_item(id: ItemRegistry.IDs, extras: Dictionary[String, Variant]):
+	Utils.mprint(str("Adding item\n", id, "\n", extras))
 
 	if not can_add_item():
 		inventory_full.emit()

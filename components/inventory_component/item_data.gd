@@ -8,4 +8,4 @@ class_name ItemData extends Resource
 @export_category("World Model")
 @export var world_model: PackedScene
 
-var extras: Dictionary[String, Variant] = {}
+@export var extras: Dictionary[String, Variant] = {}

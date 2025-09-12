@@ -30,6 +30,12 @@ func _configure_item_model():
 			model = model as PlaceholderObject
 			model.set_text(item.name)
 
+		if item.extras["rotation"]:
+			model.rotation_degrees = item.extras["rotation"]
+
+		if item.extras["scale"]:
+			model.scale = item.extras["scale"]
+
 		item_mount.add_child(model)
 
 func toggle_item_visibility(vis: bool):

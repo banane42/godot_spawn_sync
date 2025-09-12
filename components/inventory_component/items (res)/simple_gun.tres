@@ -12,4 +12,8 @@ name = ""
 description = ""
 icon = SubResource("PlaceholderTexture2D_tta5d")
 world_model = ExtResource("2_mno0d")
+extras = Dictionary[String, Variant]({
+"rotation": Vector3(0, 90, 0),
+"scale": Vector3(0.5, 0.5, 0.5)
+})
 metadata/_custom_type_script = "uid://bke5i4jphxbbf"
