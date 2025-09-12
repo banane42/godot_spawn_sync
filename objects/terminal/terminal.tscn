@@ -1,0 +1,147 @@
+[gd_scene load_steps=18 format=3 uid="uid://dnfw6q0eqdwwj"]
+
+[ext_resource type="Script" uid="uid://byh4ravg3pf1k" path="res://components/interaction/interaction_component.gd" id="1_ugsui"]
+[ext_resource type="Script" uid="uid://b05ah53w15ky1" path="res://objects/terminal/terminal.gd" id="1_w4gef"]
+[ext_resource type="Script" uid="uid://bb8ncek4y7tiv" path="res://objects/terminal/terminal_button.gd" id="2_05ewc"]
+[ext_resource type="Script" uid="uid://b471h4qggbywa" path="res://components/camera_lerper/camera_lerper.gd" id="2_2374n"]
+[ext_resource type="Material" uid="uid://tddfd3gix83q" path="res://resources/materials/black.tres" id="2_xu0uc"]
+[ext_resource type="Script" uid="uid://b423ciilik1hd" path="res://components/client_occupier/client_occupier.gd" id="5_06yku"]
+[ext_resource type="Script" uid="uid://uy15347sjx6i" path="res://objects/terminal/terminal_ui.gd" id="6_oth1n"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s8j8u"]
+albedo_color = Color(0.347817, 0.347817, 0.347817, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2374n"]
+material = SubResource("StandardMaterial3D_s8j8u")
+size = Vector3(1, 0.75, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ugsui"]
+albedo_color = Color(0.347817, 0.347817, 0.347817, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_w4gef"]
+material = SubResource("StandardMaterial3D_ugsui")
+left_to_right = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w4gef"]
+material = ExtResource("2_xu0uc")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_06yku"]
+material = ExtResource("2_xu0uc")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oth1n"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_05ewc"]
+material = SubResource("StandardMaterial3D_oth1n")
+top_radius = 0.125
+bottom_radius = 0.125
+height = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xu0uc"]
+size = Vector3(0.302612, 0.296021, 0.30127)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2374n"]
+size = Vector3(1, 1.755, 1)
+
+[node name="Terminal" type="Node3D" node_paths=PackedStringArray("camera_lerper", "occupier", "ui")]
+script = ExtResource("1_w4gef")
+camera_lerper = NodePath("CameraLerper")
+occupier = NodePath("ClientOccupier")
+ui = NodePath("UI")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+mesh = SubResource("BoxMesh_2374n")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("PrismMesh_w4gef")
+
+[node name="Button" type="Node3D" parent="Model"]
+transform = Transform3D(0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1, 0.341, 0.984, 0)
+script = ExtResource("2_05ewc")
+
+[node name="Base MeshInstance" type="MeshInstance3D" parent="Model/Button"]
+mesh = SubResource("CylinderMesh_w4gef")
+
+[node name="Stem MeshInstance" type="MeshInstance3D" parent="Model/Button"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100061, 0)
+mesh = SubResource("CylinderMesh_06yku")
+
+[node name="Top MeshInstance" type="MeshInstance3D" parent="Model/Button"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.194463, 0)
+mesh = SubResource("CylinderMesh_05ewc")
+
+[node name="Area3D" type="Area3D" parent="Model/Button"]
+collision_layer = 32
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/Button/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000549316, 0.0986938, 0.000244141)
+shape = SubResource("BoxShape3D_xu0uc")
+
+[node name="Interaction Area3D" type="Area3D" parent="."]
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.874847, 0)
+shape = SubResource("BoxShape3D_2374n")
+
+[node name="InteractionComponent" type="Node" parent="Interaction Area3D"]
+script = ExtResource("1_ugsui")
+metadata/_custom_type_script = "uid://byh4ravg3pf1k"
+
+[node name="CameraLerper" type="Node3D" parent="." node_paths=PackedStringArray("camera", "camera_anchor")]
+script = ExtResource("2_2374n")
+camera = NodePath("Camera3D")
+camera_anchor = NodePath("Camera Anchor")
+metadata/_custom_type_script = "uid://b471h4qggbywa"
+
+[node name="Camera Anchor" type="Node3D" parent="CameraLerper"]
+transform = Transform3D(-0.0241021, -0.390185, 0.920421, -0.0102139, 0.920737, 0.390051, -0.999657, -9.31323e-10, -0.026177, 1.64881, 2.67959, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraLerper"]
+
+[node name="ClientOccupier" type="Node" parent="."]
+script = ExtResource("5_06yku")
+metadata/_custom_type_script = "uid://b423ciilik1hd"
+
+[node name="UI" type="Control" parent="." node_paths=PackedStringArray("terminal")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_oth1n")
+terminal = NodePath("..")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI"]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+
+[node name="Button" type="Button" parent="UI/MarginContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+text = "<"
+
+[connection signal="input_event" from="Model/Button/Area3D" to="Model/Button" method="_on_area_3d_input_event"]
+[connection signal="focused" from="Interaction Area3D/InteractionComponent" to="." method="_on_interaction_component_focused"]
+[connection signal="interacted" from="Interaction Area3D/InteractionComponent" to="." method="_on_interaction_component_interacted"]
+[connection signal="unfocused" from="Interaction Area3D/InteractionComponent" to="." method="_on_interaction_component_unfocused"]
+[connection signal="active" from="ClientOccupier" to="." method="_on_client_occupier_active"]
+[connection signal="pushed" from="ClientOccupier" to="." method="_on_client_occupier_pushed"]
+[connection signal="relinquished" from="ClientOccupier" to="." method="_on_client_occupier_relinquished"]
+[connection signal="pressed" from="UI/MarginContainer/Button" to="UI" method="_on_button_pressed"]

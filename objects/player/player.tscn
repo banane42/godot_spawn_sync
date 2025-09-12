@@ -168,7 +168,7 @@ text = "Resume"
 [node name="InteractionCastComponent" type="Node" parent="." node_paths=PackedStringArray("camera")]
 script = ExtResource("3_x7ok0")
 camera = NodePath("../Model/CameraMount/Camera3D")
-collision_mask = 7
+collision_mask = 17
 
 [node name="ClientOccupier" type="Node" parent="."]
 script = ExtResource("3_lmyom")
@@ -188,7 +188,7 @@ model_controller = NodePath("../Model")
 script = ExtResource("3_x7ok0")
 camera = NodePath("../../Model/CameraMount/Camera3D")
 interaction_range = 4.0
-collision_mask = 2
+collision_mask = 17
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_unbfd")

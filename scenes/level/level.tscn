@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://dctpjr8ckbnii"]
+[gd_scene load_steps=9 format=3 uid="uid://dctpjr8ckbnii"]
 
 [ext_resource type="PackedScene" uid="uid://dw004g86kro4d" path="res://components/managers/object_manager/object_manager.tscn" id="1_h3e3j"]
 [ext_resource type="PackedScene" uid="uid://p7b76poct4nf" path="res://components/managers/player_manager/player_manager.tscn" id="2_nbgty"]
 [ext_resource type="Script" uid="uid://b423ciilik1hd" path="res://components/client_occupier/client_occupier.gd" id="3_i166f"]
 [ext_resource type="Script" uid="uid://vf66162igcit" path="res://scenes/level/lobby_overhead.gd" id="3_qkmgm"]
+[ext_resource type="PackedScene" uid="uid://dnfw6q0eqdwwj" path="res://objects/terminal/terminal.tscn" id="5_hnne4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nbgty"]
 size = Vector3(1000, 1, 1000)
@@ -72,6 +73,9 @@ text = "Spawn"
 [node name="ClientOccupier" type="Node" parent="Lobby Overhead"]
 script = ExtResource("3_i166f")
 metadata/_custom_type_script = "uid://b423ciilik1hd"
+
+[node name="Terminal" parent="." instance=ExtResource("5_hnne4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.65935, 0.5, 0.559172)
 
 [connection signal="pressed" from="Lobby Overhead/Control/HBoxContainer/MarginContainer/Spawn Button" to="Lobby Overhead" method="_on_spawn_button_pressed"]
 [connection signal="active" from="Lobby Overhead/ClientOccupier" to="Lobby Overhead" method="_on_client_occupier_active"]

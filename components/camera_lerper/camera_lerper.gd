@@ -6,7 +6,6 @@ class_name CameraLerper extends Node3D
 
 func lerp_camera(start_position_global: Vector3, start_rotation_global: Vector3):
 	camera.global_position = start_position_global
-	#camera.quaternion = Quaternion.from_euler(start_rotation_global)
 	camera.global_rotation = start_rotation_global
 
 	camera.make_current()
