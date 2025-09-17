@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dnfw6q0eqdwwj"]
+[gd_scene load_steps=21 format=3 uid="uid://dnfw6q0eqdwwj"]
 
 [ext_resource type="Script" uid="uid://byh4ravg3pf1k" path="res://components/interaction/interaction_component.gd" id="1_ugsui"]
 [ext_resource type="Script" uid="uid://b05ah53w15ky1" path="res://objects/terminal/terminal.gd" id="1_w4gef"]
@@ -6,7 +6,9 @@
 [ext_resource type="Script" uid="uid://b471h4qggbywa" path="res://components/camera_lerper/camera_lerper.gd" id="2_2374n"]
 [ext_resource type="Material" uid="uid://tddfd3gix83q" path="res://resources/materials/black.tres" id="2_xu0uc"]
 [ext_resource type="Script" uid="uid://b423ciilik1hd" path="res://components/client_occupier/client_occupier.gd" id="5_06yku"]
+[ext_resource type="PackedScene" uid="uid://dosiemkasjyd1" path="res://components/gui_3d/gui_3d_component.tscn" id="6_edb76"]
 [ext_resource type="Script" uid="uid://uy15347sjx6i" path="res://objects/terminal/terminal_ui.gd" id="6_oth1n"]
+[ext_resource type="PackedScene" uid="uid://cjra8pmsl68i7" path="res://objects/terminal/gui_ui.tscn" id="7_8vln0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s8j8u"]
 albedo_color = Color(0.347817, 0.347817, 0.347817, 1)
@@ -49,6 +51,9 @@ size = Vector3(0.302612, 0.296021, 0.30127)
 [sub_resource type="BoxShape3D" id="BoxShape3D_2374n"]
 size = Vector3(1, 1.755, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_edb76"]
+size = Vector3(1, 1, 0.0380859)
+
 [node name="Terminal" type="Node3D" node_paths=PackedStringArray("camera_lerper", "occupier", "ui")]
 script = ExtResource("1_w4gef")
 camera_lerper = NodePath("CameraLerper")
@@ -65,9 +70,10 @@ mesh = SubResource("BoxMesh_2374n")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 mesh = SubResource("PrismMesh_w4gef")
 
-[node name="Button" type="Node3D" parent="Model"]
+[node name="Button" type="Node3D" parent="Model" node_paths=PackedStringArray("button_top")]
 transform = Transform3D(0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1, 0.341, 0.984, 0)
 script = ExtResource("2_05ewc")
+button_top = NodePath("Top MeshInstance")
 
 [node name="Base MeshInstance" type="MeshInstance3D" parent="Model/Button"]
 mesh = SubResource("CylinderMesh_w4gef")
@@ -111,6 +117,17 @@ transform = Transform3D(-0.0241021, -0.390185, 0.920421, -0.0102139, 0.920737, 0
 
 [node name="Camera3D" type="Camera3D" parent="CameraLerper"]
 
+[node name="Gui3DComponent" parent="." node_paths=PackedStringArray("node_area") instance=ExtResource("6_edb76")]
+transform = Transform3D(-2.95052e-08, -0.477297, 0.477297, 0, 0.477297, 0.477297, -0.675, 2.08633e-08, -2.08633e-08, -0.119298, 1.3736, 0)
+ui_scene = ExtResource("7_8vln0")
+node_area = NodePath("Area3D")
+
+[node name="Area3D" type="Area3D" parent="Gui3DComponent"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Gui3DComponent/Area3D"]
+transform = Transform3D(1, 1.34648e-12, 0, 0, 1, -2.98023e-08, 0, 2.98023e-08, 1, -8.88178e-16, -3.57628e-07, 0.0122066)
+shape = SubResource("BoxShape3D_edb76")
+
 [node name="ClientOccupier" type="Node" parent="."]
 script = ExtResource("5_06yku")
 metadata/_custom_type_script = "uid://b423ciilik1hd"
@@ -122,6 +139,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("6_oth1n")
 terminal = NodePath("..")
 
@@ -137,6 +155,7 @@ custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 text = "<"
 
+[connection signal="pressed" from="Model/Button" to="." method="_on_button_pressed"]
 [connection signal="input_event" from="Model/Button/Area3D" to="Model/Button" method="_on_area_3d_input_event"]
 [connection signal="focused" from="Interaction Area3D/InteractionComponent" to="." method="_on_interaction_component_focused"]
 [connection signal="interacted" from="Interaction Area3D/InteractionComponent" to="." method="_on_interaction_component_interacted"]

@@ -14,6 +14,9 @@ func _on_server_action_just_pressed(action: String):
 		"escape":
 			exit()
 
+func _on_button_pressed() -> void:
+	notify_server_pressed.rpc_id(1)
+
 # ----------
 # Interaction
 # ----------
@@ -69,3 +72,8 @@ func _on_client_occupier_relinquished(peer_id:int) -> void:
 func exit():
 	assert(multiplayer.is_server())
 	MultiplayerManager.client_manager.relinquish_client_occupation(_client_controller.peer_id, occupier)
+
+# C -> S
+@rpc("any_peer", "call_local", "reliable")
+func notify_server_pressed():
+	assert(multiplayer.is_server())

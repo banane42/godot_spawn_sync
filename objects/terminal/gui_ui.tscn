@@ -1,0 +1,65 @@
+[gd_scene load_steps=5 format=3 uid="uid://cjra8pmsl68i7"]
+
+[ext_resource type="Script" uid="uid://8xjlnu27y6j6" path="res://objects/terminal/terminal_gui_ui.gd" id="1_5li3u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pct27"]
+bg_color = Color(0.0475577, 0.0475577, 0.0475576, 1)
+
+[sub_resource type="Gradient" id="Gradient_pct27"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.635451, 0.70903)
+colors = PackedColorArray(0, 100, 0.011, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5li3u"]
+gradient = SubResource("Gradient_pct27")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[node name="GuiUi" type="Control" node_paths=PackedStringArray("progress_bar")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 500.0
+offset_bottom = 500.0
+script = ExtResource("1_5li3u")
+progress_bar = NodePath("TextureProgressBar")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pct27")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 24
+
+[node name="Label" type="Label" parent="MarginContainer"]
+layout_mode = 2
+text = "Press button to spawn ball!"
+horizontal_alignment = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+fill_mode = 5
+texture_progress = SubResource("GradientTexture2D_5li3u")
