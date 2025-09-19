@@ -1,10 +1,13 @@
-[gd_scene load_steps=9 format=3 uid="uid://dctpjr8ckbnii"]
+[gd_scene load_steps=11 format=3 uid="uid://dctpjr8ckbnii"]
 
 [ext_resource type="PackedScene" uid="uid://dw004g86kro4d" path="res://components/managers/object_manager/object_manager.tscn" id="1_h3e3j"]
 [ext_resource type="PackedScene" uid="uid://p7b76poct4nf" path="res://components/managers/player_manager/player_manager.tscn" id="2_nbgty"]
 [ext_resource type="Script" uid="uid://b423ciilik1hd" path="res://components/client_occupier/client_occupier.gd" id="3_i166f"]
 [ext_resource type="Script" uid="uid://vf66162igcit" path="res://scenes/level/lobby_overhead.gd" id="3_qkmgm"]
 [ext_resource type="PackedScene" uid="uid://dnfw6q0eqdwwj" path="res://objects/terminal/terminal.tscn" id="5_hnne4"]
+[ext_resource type="PackedScene" uid="uid://c52w2xdlg0ipf" path="res://objects/ball/ball.tscn" id="6_vpf64"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vpf64"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nbgty"]
 size = Vector3(1000, 1, 1000)
@@ -62,6 +65,7 @@ script = ExtResource("3_i166f")
 metadata/_custom_type_script = "uid://b423ciilik1hd"
 
 [node name="Ground" type="StaticBody3D" parent="Environment"]
+physics_material_override = SubResource("PhysicsMaterial_vpf64")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Ground"]
 shape = SubResource("BoxShape3D_nbgty")
@@ -76,6 +80,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.65935, 0.5, 0.559172)
 [node name="Object Manager" parent="." instance=ExtResource("1_h3e3j")]
 
 [node name="Player Manager" parent="." instance=ExtResource("2_nbgty")]
+
+[node name="Ball" parent="." instance=ExtResource("6_vpf64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3989, 9.15334, 0.440263)
 
 [connection signal="pressed" from="Environment/Lobby Overhead/Control/HBoxContainer/MarginContainer/Spawn Button" to="Environment/Lobby Overhead" method="_on_spawn_button_pressed"]
 [connection signal="active" from="Environment/Lobby Overhead/ClientOccupier" to="Environment/Lobby Overhead" method="_on_client_occupier_active"]

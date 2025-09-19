@@ -1,7 +1,8 @@
 extends Node
 
 enum IDs {
-	SimpleGun
+	SimpleGun,
+	Ball
 }
 
 func get_item(id: IDs) -> ItemData:

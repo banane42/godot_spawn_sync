@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://dnfw6q0eqdwwj"]
+[gd_scene load_steps=22 format=3 uid="uid://dnfw6q0eqdwwj"]
 
 [ext_resource type="Script" uid="uid://byh4ravg3pf1k" path="res://components/interaction/interaction_component.gd" id="1_ugsui"]
 [ext_resource type="Script" uid="uid://b05ah53w15ky1" path="res://objects/terminal/terminal.gd" id="1_w4gef"]
@@ -53,6 +53,9 @@ size = Vector3(1, 1.755, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_edb76"]
 size = Vector3(1, 1, 0.0380859)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8vln0"]
+points = PackedVector3Array(0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0.75, 1, 1, 0.75, 0, 0, 1.75, 1, 0, 1.75, 0)
 
 [node name="Terminal" type="Node3D" node_paths=PackedStringArray("camera_lerper", "occupier", "ui", "gui_ui")]
 script = ExtResource("1_w4gef")
@@ -155,6 +158,12 @@ theme_override_constants/margin_top = 24
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 text = "<"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.500273, 0, -0.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_8vln0")
 
 [connection signal="pressed" from="Model/Button" to="." method="_on_button_pressed"]
 [connection signal="input_event" from="Model/Button/Area3D" to="Model/Button" method="_on_area_3d_input_event"]

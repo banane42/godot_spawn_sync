@@ -4,6 +4,7 @@ class_name Terminal extends Node3D
 @export var occupier: ClientOccupier
 @export var ui: TerminalUI
 @export var gui_ui: Gui3DComponent
+@export var ball_spawn_point: Node3D
 @export var ball_spawn_time: float = 5
 
 var _client_controller: ClientController
@@ -96,3 +97,4 @@ func notify_server_pressed():
 		return
 	
 	_current_ball_spawn_time = 0
+	# LevelManager.object_manager.add_object(ObjectSpawnRequest())
