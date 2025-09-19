@@ -97,4 +97,4 @@ func notify_server_pressed():
 		return
 	
 	_current_ball_spawn_time = 0
-	# LevelManager.object_manager.add_object(ObjectSpawnRequest())
+	LevelManager.object_manager.add_object(ObjectSpawnRequest.new(ItemRegistry.IDs.Ball, ball_spawn_point.global_position))
