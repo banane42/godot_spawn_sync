@@ -10,6 +10,11 @@ var peer_id: int = -1
 
 @export var model_controller: PlayerModelController
 @export var ui: Control
+
+@export_category("Attibutes")
+@export var mass: float = 100
+@export  var rigidbody_push_force: float = 5 # rigidbody_push_force is a magic number, adjust to your needs
+
 @export_category("Camera")
 @export var camera_mount: Node3D
 @export var camera: Camera3D
@@ -40,6 +45,7 @@ func _physics_process(delta: float) -> void:
 	if client_controller:
 		_collect_player_input()
 
+	_push_away_rigid_bodies()
 	move_and_slide()
 
 	if client_controller:
@@ -51,7 +57,6 @@ func _process(delta: float) -> void:
 	else:
 		camera.fov = lerp(camera.fov, fov.y, zoom_speed * delta)
 	camera.fov = clampf(camera.fov, fov.x, fov.y)
-
 
 func _collect_player_input():
 	# Handle jump.
@@ -83,6 +88,39 @@ func _check_interations():
 		interaction_cast_comp.cast_interaction_action(peer_id, InteractionComponent.Type.PrimaryAction)
 		model_controller.primary_action_firing()
 
+# Credit to Majikayo Games
+# https://www.youtube.com/watch?v=Uh9PSOORMmA 
+# https://github.com/majikayogames/SimpleFPSController 
+func _push_away_rigid_bodies():
+	for i in get_slide_collision_count():
+		var collision: KinematicCollision3D = get_slide_collision(i)
+		var collider = collision.get_collider()
+		if not collision.get_collider() is RigidBody3D:
+			continue
+
+		var push_dir = -collision.get_normal()
+		# How much velocity the object needs to increase to match player velocity in the push direction
+		var velocity_diff_in_push_dir = velocity.dot(push_dir) - collider.linear_velocity.dot(push_dir)
+		# Only count velocity towards push dir, away from character
+		velocity_diff_in_push_dir = max(0.0, velocity_diff_in_push_dir)
+		# Objects with more mass than us should be harder to push. But doesn't really make sense to push faster than we are going
+		var mass_ratio = min(1.0, mass / collider.mass)
+		# Don't push object from above/below
+		push_dir.y = 0
+		# rigidbody_push_force is a magic number, adjust to your needs
+		var push_force = mass_ratio * rigidbody_push_force
+		collider.apply_impulse(push_dir * velocity_diff_in_push_dir * push_force, collision.get_position() - collider.global_position)
+
+func _on_not_occupied():
+	if multiplayer.is_server():
+		velocity = Vector3.ZERO
+
+	client_controller = null
+	ui.hide()
+
+# ----------
+# Occupation
+# ----------
 func _on_client_occupier_active(_peer_id: int, cc: ClientController):
 	Utils.mprint(str("Player Occupied active: %s" % [cc]))
 	client_controller = cc
@@ -108,13 +146,6 @@ func _on_client_occupier_relinquished(_peer_id: int) -> void:
 	# Only run this if on local client
 	if peer_id == multiplayer.get_unique_id():
 		set_process(false)
-
-func _on_not_occupied():
-	if multiplayer.is_server():
-		velocity = Vector3.ZERO
-
-	client_controller = null
-	ui.hide()
 
 func _on_inventory_component_edited() -> void:
 	pass

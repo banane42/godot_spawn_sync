@@ -24,6 +24,7 @@ properties/1/replication_mode = 1
 [sub_resource type="SphereShape3D" id="SphereShape3D_sqa05"]
 
 [node name="Ball" type="RigidBody3D"]
+mass = 20.0
 physics_material_override = SubResource("PhysicsMaterial_etdk3")
 script = ExtResource("1_etdk3")
 
