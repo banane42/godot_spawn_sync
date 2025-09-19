@@ -54,11 +54,12 @@ size = Vector3(1, 1.755, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_edb76"]
 size = Vector3(1, 1, 0.0380859)
 
-[node name="Terminal" type="Node3D" node_paths=PackedStringArray("camera_lerper", "occupier", "ui")]
+[node name="Terminal" type="Node3D" node_paths=PackedStringArray("camera_lerper", "occupier", "ui", "gui_ui")]
 script = ExtResource("1_w4gef")
 camera_lerper = NodePath("CameraLerper")
 occupier = NodePath("ClientOccupier")
 ui = NodePath("UI")
+gui_ui = NodePath("Gui3DComponent")
 
 [node name="Model" type="Node3D" parent="."]
 

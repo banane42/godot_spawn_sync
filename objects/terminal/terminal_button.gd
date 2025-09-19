@@ -23,3 +23,4 @@ func _press():
 	tween.tween_callback(func ():
 		_interactable = true
 	)
+	pressed.emit()
