@@ -76,7 +76,6 @@ mesh = SubResource("BoxMesh_i166f")
 
 [node name="Terminal" parent="Environment" instance=ExtResource("5_hnne4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.65935, 0.5, 0.559172)
-ball_spawn_time = 5.0
 
 [node name="Object Manager" parent="." instance=ExtResource("1_h3e3j")]
 

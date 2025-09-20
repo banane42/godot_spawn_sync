@@ -2,19 +2,20 @@ class_name ClientManager extends Node
 
 signal client_removed(peer_id: int)
 
-@export var client_spawner: MultiplayerSpawner
+#@export var client_spawner: MultiplayerSpawner
 @export var clients: Node
 @export var client_occupy_dict: Dictionary = {} # peer_id : ClientOccupierData
 
 var client_controller_res: Resource
 var local_client_controller: ClientController
 
-func _enter_tree() -> void:
-	client_spawner.spawn_function = _client_spawn_func
+# func _enter_tree() -> void:
+	#client_spawner.spawn_function = _client_spawn_func
 
 func _ready() -> void:
 	MultiplayerManager.configure_client_manager(self)
-	client_controller_res = load(client_spawner.get_spawnable_scene(0))
+	#client_controller_res = load(client_spawner.get_spawnable_scene(0))
+	client_controller_res = preload("uid://ugn7ji3jcq4q") # ClientController
 
 func _exit_tree() -> void:
 	MultiplayerManager.deconfigure_client_manager()
@@ -23,7 +24,10 @@ func add_client(peer_id: int):
 	assert(multiplayer.is_server())
 
 	Utils.mprint(str("Adding Client: ", peer_id))
-	var client = client_spawner.spawn(peer_id)
+	# var client = client_spawner.spawn(peer_id)
+	var client = _spawn_client(peer_id)
+	if peer_id != 1:
+		_spawn_client.rpc_id(peer_id, peer_id)
 	client_occupy_dict[peer_id] = ClientOccupierData.new(client)
 
 func remove_client(peer_id: int):
@@ -39,13 +43,23 @@ func remove_client(peer_id: int):
 	client_removed.emit(peer_id)
 	clients.get_node(str(peer_id)).queue_free()
 
-func _client_spawn_func(peer_id: int):
-	Utils.mprint(str("Spawning Client: ", peer_id))
+# func _client_spawn_func(peer_id: int):
+# 	Utils.mprint(str("Spawning Client: ", peer_id))
+# 	var client: ClientController = client_controller_res.instantiate()
+# 	client.peer_id = peer_id
+# 	client.name = str(peer_id)
+# 	client.set_multiplayer_authority(peer_id)
+
+# 	return client
+
+@rpc("authority", "call_local", "reliable")
+func _spawn_client(peer_id: int) -> ClientController:
+	Utils.mprint(str("Spawning client ", peer_id))
 	var client: ClientController = client_controller_res.instantiate()
 	client.peer_id = peer_id
 	client.name = str(peer_id)
 	client.set_multiplayer_authority(peer_id)
-
+	clients.add_child(client)
 	return client
 
 func request_client_occupation(peer_id: int, occupier: ClientOccupier):
@@ -101,7 +115,6 @@ func is_occupier_active(peer_id: int, occupier: ClientOccupier) -> bool:
 		return false
 
 	return cod.occupier_queue.front() == occupier
-
 
 class ClientOccupierData extends Object:
 	var controller: ClientController

@@ -6,6 +6,7 @@ signal server_action_just_released(action: String)
 signal local_action_just_pressed(action: String)
 signal local_action_just_released(action: String)
 
+@export var syncronizer: MultiplayerSynchronizer
 @export var is_jumping := false
 @export var is_interacting := false
 @export var is_primary_action := false
@@ -22,6 +23,9 @@ func _ready() -> void:
 	# Only the server needs to know about the player's input
 	# public_visibility = false
 	# set_visibility_for(1, true)
+	syncronizer.add_visibility_filter(func(peer: int):
+		return peer == 1 or peer == multiplayer.get_unique_id()
+	)
 
 	var is_client = multiplayer.get_unique_id() == get_multiplayer_authority()
 	set_process(is_client)

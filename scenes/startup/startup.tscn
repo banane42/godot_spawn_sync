@@ -14,17 +14,11 @@ _spawnable_scenes = PackedStringArray("uid://dctpjr8ckbnii")
 spawn_path = NodePath("../Level")
 spawn_limit = 1
 
-[node name="Client Manager" type="Node" parent="." node_paths=PackedStringArray("client_spawner", "clients")]
+[node name="Client Manager" type="Node" parent="." node_paths=PackedStringArray("clients")]
 script = ExtResource("2_7i4ho")
-client_spawner = NodePath("Client Spawner")
 clients = NodePath("Client Controllers")
 
 [node name="Client Controllers" type="Node" parent="Client Manager"]
-
-[node name="Client Spawner" type="MultiplayerSpawner" parent="Client Manager"]
-_spawnable_scenes = PackedStringArray("uid://ugn7ji3jcq4q")
-spawn_path = NodePath("../Client Controllers")
-spawn_limit = 4
 
 [node name="UI" type="Control" parent="."]
 layout_mode = 3

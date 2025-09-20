@@ -22,8 +22,10 @@ properties/5/path = NodePath(".:is_secondary_action")
 properties/5/spawn = true
 properties/5/replication_mode = 1
 
-[node name="ClientController" type="Node"]
+[node name="ClientController" type="Node" node_paths=PackedStringArray("syncronizer")]
 script = ExtResource("1_ikldg")
+syncronizer = NodePath("MultiplayerSynchronizer")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_utqon")
+public_visibility = false
