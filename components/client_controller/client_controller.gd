@@ -21,11 +21,7 @@ var peer_id: int = -1
 func _ready() -> void:
 	# Syncs visibility to just the server,
 	# Only the server needs to know about the player's input
-	# public_visibility = false
-	# set_visibility_for(1, true)
-	syncronizer.add_visibility_filter(func(peer: int):
-		return peer == 1 or peer == multiplayer.get_unique_id()
-	)
+	syncronizer.set_visibility_for(1, true)
 
 	var is_client = multiplayer.get_unique_id() == get_multiplayer_authority()
 	set_process(is_client)
