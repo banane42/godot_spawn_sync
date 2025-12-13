@@ -8,7 +8,7 @@ Learning Godot Multiplayer with the help of [BatteryAcidDev](https://www.youtube
 Each branch represents a progress point of me implimenting a feature. The order of the branches goes as follows.
 
 ## empdis-lessons
-A substatial refactor taking all the lessons I learned from my emplacedisplace project. Does not include player shooting or ragdoll.
+Use this branch as a starter project for multiplayer fps projects. A substatial refactor taking all the lessons I learned from my emplacedisplace project. Does not include player shooting or ragdoll.
 
 ## complete-tutorial
 Finished the BatteryAcidDev video and slightly tweaked it for FPS instead of Third-Person.
