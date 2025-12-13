@@ -7,7 +7,7 @@ Learning Godot Multiplayer with the help of [BatteryAcidDev](https://www.youtube
 # Branches
 Each branch represents a progress point of me implimenting a feature. The order of the branches goes as follows.
 
-##empdis-lessons
+## empdis-lessons
 A substatial refactor taking all the lessons I learned from my emplacedisplace project. Does not include player shooting or ragdoll.
 
 ## complete-tutorial
